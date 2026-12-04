@@ -1,4 +1,4 @@
-class VectorCache{
+export class VectorCache{
     private cache = new Map<string, number[] | Float32Array>
 
     public get(url: string): number[] | Float32Array | undefined{
@@ -13,3 +13,5 @@ class VectorCache{
         return this.cache.has(url)
     }
 }
+
+export const vectorInstance = new VectorCache()

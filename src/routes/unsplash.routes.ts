@@ -1,10 +1,10 @@
 import { Router } from 'express';
-import { searchUnsplash } from '../controllers/unsplash.controller.ts';
+import { searchUnsplash, searchAndRankUnsplash } from '../controllers/unsplash.controller.ts';
 
 const router = Router();
 
 const requestTimestamps: number[] = [];
-const RATE_LIMIT_WINDOW_MS = 60000; // 1 minute
+const RATE_LIMIT_WINDOW_MS = 60000; 
 const MAX_REQUESTS_PER_WINDOW = 30;
 
 function rateLimiterMiddleware(req: any, res: any, next: any) {
@@ -22,5 +22,6 @@ function rateLimiterMiddleware(req: any, res: any, next: any) {
 }
 
 router.get('/search', rateLimiterMiddleware, searchUnsplash);
+router.get('/searchEmbedded', rateLimiterMiddleware, searchAndRankUnsplash)
 
 export default router;
