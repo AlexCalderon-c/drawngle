@@ -1,4 +1,5 @@
 import { useSearchStore } from "../../store/useSearchStore"
+import { getBlob } from "../../utils/snapshot";
 
 
 function SearchButton() {
@@ -6,18 +7,22 @@ function SearchButton() {
   const {
     formInput,
     searchImages,
-    queryModel
+    queryModel,
+    getFilteredImages,
+    canvas
   } = useSearchStore()
 
-  const handleSearch = (e: React.FormEvent) => {
+  const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
+    const canvasSnapshot = await getBlob(canvas!)
+    console.log(canvasSnapshot)
+
     if(queryModel){
       console.log('DEL MODELO')
-      searchImages(queryModel);
+      getFilteredImages(queryModel, canvasSnapshot!);
     }else{
       console.log('DEL INPUT')
-
-      searchImages(formInput);
+      getFilteredImages(formInput, canvasSnapshot!);
     }
     
   };

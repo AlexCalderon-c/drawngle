@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from 'express';
 import axios from 'axios';
 import { getEmbedding } from '../services/embeddingEngine.ts';
 import {vectorInstance} from '../services/vectorCache.ts'
+import { cosineSimilarity } from '../services/vectorMath.ts';
 
 
 export async function searchUnsplash(req: Request, res: Response, next: NextFunction) {
@@ -35,7 +36,7 @@ export async function searchUnsplash(req: Request, res: Response, next: NextFunc
 }
 
 export async function searchAndRankUnsplash(req: Request, res: Response, next: NextFunction){
-  const {query} = req.query
+  const {query, snapshot} = req.body
 
   try{
     const response = await axios.get('https://api.unsplash.com/search/photos', {
@@ -48,22 +49,27 @@ export async function searchAndRankUnsplash(req: Request, res: Response, next: N
       },
       timeout: 10000
     });
+          
+    const embeddedSnapshot = await getEmbedding(snapshot)
 
-    const mapResponse = response.data.results.map(async (img: any) => {
-      const embeddedImg = await getEmbedding(img.urls.raw)
-      const vectorImg = vectorInstance.get(img.urls.raw)
-      if (!vectorImg){
-        console.log("If false: ", vectorImg)
-        vectorInstance.set(img.urls.raw, embeddedImg)
-      }else{
-        console.log("If true: ", vectorImg)
-        console.log({...img})
-      }
-      return {...img, embeddedImg}
+    const mapResponse = await Promise.all(
+    response.data.results.map(async (img: any) => {
+        let vectorImg = vectorInstance.get(img.urls.raw);
+        
+        if (!vectorImg) {
+          vectorImg = await getEmbedding(img.urls.raw);
+          vectorInstance.set(img.urls.raw, vectorImg);
+        }
 
-    })
+        const imgRankValue = cosineSimilarity(embeddedSnapshot, vectorImg);
+
+        return { ...img, imgRankValue };
+      })
+    );
 
     const promiseImage = await Promise.all(mapResponse)
+    console.log(promiseImage)
+    promiseImage.sort((a, b) => a.imgRankValue - b.imgRankValue)
 
     res.json(promiseImage)
 

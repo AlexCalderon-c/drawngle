@@ -1,4 +1,4 @@
-const cosineSimilarity = (vecA: number[] | Float32Array, vecB: number[] | Float32Array): number => {
+export const cosineSimilarity = (vecA: number[] | Float32Array, vecB: number[] | Float32Array): number => {
     let dotProduct: number = 0
     let normA: number = 0
     let normB: number = 0

@@ -1,5 +1,4 @@
 
-
 export const createSnapshotCanvas = (canvasElement: HTMLCanvasElement): Promise<Blob | null> => {
     return new Promise((resolve) => {
         canvasElement.toBlob((blob) => {

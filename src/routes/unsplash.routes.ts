@@ -22,6 +22,6 @@ function rateLimiterMiddleware(req: any, res: any, next: any) {
 }
 
 router.get('/search', rateLimiterMiddleware, searchUnsplash);
-router.get('/searchEmbedded', rateLimiterMiddleware, searchAndRankUnsplash)
+router.post('/searchEmbedded', rateLimiterMiddleware, searchAndRankUnsplash)
 
 export default router;

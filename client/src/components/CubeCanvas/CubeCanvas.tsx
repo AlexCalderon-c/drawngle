@@ -1,9 +1,10 @@
-import { Component, type ErrorInfo, type ReactNode, useCallback, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Component, type ErrorInfo, type ReactNode, useCallback, useState, useRef, useEffect } from 'react';
+import { Canvas, useThree } from '@react-three/fiber';
 import { TransformControls } from '@react-three/drei'
 import { Mesh, Vector3 } from 'three';
 import { useSearchStore } from '../../store/useSearchStore';
 import { getAngleCategory, getSearchTag } from '../../utils/angleDetection';
+import { getBlob } from '../../utils/snapshot';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -45,9 +46,22 @@ const boxMaterial = [
     <meshStandardMaterial attach="material-5" color={"purple"} key="left"/>,
 ]
 
+function CanvasRecorder() {
+  const { gl } = useThree()
+  const { setCanvas } = useSearchStore()
+
+  useEffect(() => {
+    if (gl && gl.domElement) {
+      setCanvas(gl.domElement)
+    }
+  }, [gl, setCanvas])
+
+  return null
+}
+
 function CubeMesh() {
   const [mesh, setMesh] = useState<Mesh | null>(null)
-  const { setRotation, setQueryModel } = useSearchStore()  
+  const { setRotation, setQueryModel } = useSearchStore()
 
   const transformHandler = useCallback(() => {
     if (mesh){
@@ -71,7 +85,7 @@ function CubeMesh() {
   );
 }
 
-export function CubeCanvas() {
+export function CubeCanvas() {  
   return (
     <div className="w-full h-[80%] max-h-full  relative z-100 triangle-form" role="region" aria-label="3D Viewport">
       <WebGLErrorBoundary>
@@ -81,6 +95,7 @@ export function CubeCanvas() {
           camera={{ position: [0, 0, 10], fov: 50 }}
           style={{ background: 'transparent' }}
         >
+          <CanvasRecorder />
           <ambientLight intensity={1} />
           <CubeMesh />
         </Canvas>

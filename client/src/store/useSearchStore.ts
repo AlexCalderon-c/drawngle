@@ -28,6 +28,10 @@ interface SearchState {
   formInput: string;
   rotation: string;
   queryModel: string;
+  blob: Blob | null;
+  canvas: HTMLCanvasElement | undefined;
+  setCanvas: (canvas: HTMLCanvasElement) => void;
+  setBlob: (blob: Blob) => void;
   setQueryModel: (queryModel: string) => void;
   setRotation: (rotation: string) => void;
   setAngle: (angle: { yaw: string, pitch: string }) => void;
@@ -39,6 +43,7 @@ interface SearchState {
   nextImage: () => void;
   prevImage: () => void;
   clearError: () => void;
+  getFilteredImages: (query: string, snapshot: Blob) => Promise<void>
 }
 
 export const useSearchStore = create<SearchState>((set, get) => ({
@@ -52,6 +57,10 @@ export const useSearchStore = create<SearchState>((set, get) => ({
   formInput: '',
   rotation: '',
   queryModel: '',
+  blob: null,
+  canvas: undefined,
+  setCanvas: (canvas: HTMLCanvasElement) => set({canvas}),
+  setBlob: (blob: Blob) => set({blob}),
   setQueryModel: (queryModel: string) => set({queryModel}),
   setRotation: (rotation: string) => set({rotation}),
   setAngle: (angle: { yaw: string, pitch: string }) => set({ rotation: `${angle.yaw} ${angle.pitch}` }),
@@ -113,6 +122,48 @@ export const useSearchStore = create<SearchState>((set, get) => ({
         hasMore: nextPage < totalPages && results.length > 0
       });
     } catch (err: any) {
+      const message = err.code === 'ECONNABORTED' || !err.response 
+        ? 'Network timeout or offline.'
+        : err.response?.data?.error || 'Failed to load more images.';
+
+      set({ loading: false, error: message });
+    }
+  },
+
+  getFilteredImages: async (newQuery: string, snapshot: Blob) => {
+    try{
+      const trimmed = newQuery.trim();
+      if (!trimmed) {
+        set({ error: 'Query is required and cannot be empty', images: [] });
+        return;
+      }
+
+      set({ loading: true, error: null, query: trimmed, page: 1, images: [], hasMore: true });
+
+      const formAxios = new FormData()
+
+      formAxios.append('newQuery', newQuery)
+      formAxios.append('snapshot', snapshot, 'snapshot.png')
+
+      for (let [key, value] of formAxios.entries()) {
+        console.log(key, value);
+      }
+
+      const axiosResponse = await axios.post('http://localhost:3002/api/unsplash/searchEmbedded', formAxios, {
+        timeout: 10000
+      })
+      console.log(axiosResponse)
+
+      const results: UnsplashImage[] = axiosResponse.data.results || [];
+      const totalPages = axiosResponse.data.total_pages || 1;
+
+      set({
+        images: results,
+        loading: false,
+        hasMore: 1 < totalPages && results.length > 0
+      });
+
+    }catch(err: any){
       const message = err.code === 'ECONNABORTED' || !err.response 
         ? 'Network timeout or offline.'
         : err.response?.data?.error || 'Failed to load more images.';
