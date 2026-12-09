@@ -36,7 +36,7 @@ export async function searchUnsplash(req: Request, res: Response, next: NextFunc
 }
 
 export async function searchAndRankUnsplash(req: Request, res: Response, next: NextFunction){
-  const {query, snapshot} = req.body
+  const {query} = req.body
 
   try{
     const response = await axios.get('https://api.unsplash.com/search/photos', {
@@ -50,7 +50,7 @@ export async function searchAndRankUnsplash(req: Request, res: Response, next: N
       timeout: 10000
     });
           
-    const embeddedSnapshot = await getEmbedding(snapshot)
+    const embeddedSnapshot = await getEmbedding(req.file?.buffer!)
 
     const mapResponse = await Promise.all(
     response.data.results.map(async (img: any) => {
@@ -62,16 +62,14 @@ export async function searchAndRankUnsplash(req: Request, res: Response, next: N
         }
 
         const imgRankValue = cosineSimilarity(embeddedSnapshot, vectorImg);
+        console.log(imgRankValue)
 
         return { ...img, imgRankValue };
       })
     );
+    mapResponse.sort((a, b) => b.imgRankValue - a.imgRankValue)
 
-    const promiseImage = await Promise.all(mapResponse)
-    console.log(promiseImage)
-    promiseImage.sort((a, b) => a.imgRankValue - b.imgRankValue)
-
-    res.json(promiseImage)
+    res.json(mapResponse)
 
   }catch(err: any){
     next(err)

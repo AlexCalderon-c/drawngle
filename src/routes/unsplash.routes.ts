@@ -1,7 +1,10 @@
 import { Router } from 'express';
 import { searchUnsplash, searchAndRankUnsplash } from '../controllers/unsplash.controller.ts';
+import multer from 'multer'
 
 const router = Router();
+
+const uploadFile = multer({storage: multer.memoryStorage()})
 
 const requestTimestamps: number[] = [];
 const RATE_LIMIT_WINDOW_MS = 60000; 
@@ -22,6 +25,6 @@ function rateLimiterMiddleware(req: any, res: any, next: any) {
 }
 
 router.get('/search', rateLimiterMiddleware, searchUnsplash);
-router.post('/searchEmbedded', rateLimiterMiddleware, searchAndRankUnsplash)
+router.post('/searchEmbedded', rateLimiterMiddleware, uploadFile.single('snapshot'), searchAndRankUnsplash)
 
 export default router;

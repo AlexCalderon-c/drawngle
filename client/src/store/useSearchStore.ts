@@ -142,7 +142,7 @@ export const useSearchStore = create<SearchState>((set, get) => ({
 
       const formAxios = new FormData()
 
-      formAxios.append('newQuery', newQuery)
+      formAxios.append('query', newQuery)
       formAxios.append('snapshot', snapshot, 'snapshot.png')
 
       for (let [key, value] of formAxios.entries()) {
@@ -154,7 +154,7 @@ export const useSearchStore = create<SearchState>((set, get) => ({
       })
       console.log(axiosResponse)
 
-      const results: UnsplashImage[] = axiosResponse.data.results || [];
+      const results: UnsplashImage[] = axiosResponse.data || [];
       const totalPages = axiosResponse.data.total_pages || 1;
 
       set({
