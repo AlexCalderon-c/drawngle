@@ -1,3 +1,4 @@
+@import "tailwindcss";
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -36,15 +37,14 @@ h1 {
 }
 
 button {
-  border-radius: 8px;
   border: 1px solid transparent;
   padding: 0.6em 1.2em;
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
   cursor: pointer;
   transition: border-color 0.25s;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
 }
 button:hover {
   border-color: #646cff;
@@ -52,6 +52,38 @@ button:hover {
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
+}
+
+aside::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.7) 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  opacity: 0.25;
+  cursor: pointer;
+}
+
+.triangle-form{
+  clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 0% 90%, 0% 100%);
+  position: relative;
+}
+
+.triangle-form::before{
+  content: "";
+  display: block;  
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 0% 90%, 0% 100%);
+  border: 3px solid #eee;
+
 }
 
 @media (prefers-color-scheme: light) {
