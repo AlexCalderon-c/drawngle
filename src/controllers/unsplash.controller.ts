@@ -17,7 +17,7 @@ export async function searchUnsplash(req: Request, res: Response, next: NextFunc
       params: { 
         query: String(query), 
         page: page ? Number(page) : 1,
-        per_page: 10 
+        per_page: 30 
       },
       headers: { 
         Authorization: `Client-ID ${process.env.UNSPLASH_ACCESS}` 
@@ -35,14 +35,20 @@ export async function searchUnsplash(req: Request, res: Response, next: NextFunc
   }
 }
 
-export async function searchAndRankUnsplash(req: Request, res: Response, next: NextFunction){
-  const {query} = req.body
+export async function searchAndRankUnsplash(req: Request & { file?: { buffer: Buffer } }, res: Response, next: NextFunction){
+  const {query, page} = req.body
+
+  if (!req.file) {
+    return res.status(400).json({ error: 'Image file is required' });
+  }
 
   try{
     const response = await axios.get('https://api.unsplash.com/search/photos', {
       params: { 
         query: String(query),
-        per_page: 20 
+        page: page ? Number(page) : 1,
+        per_page: 30,
+        orientation: "portrait"
       },
       headers: { 
         Authorization: `Client-ID ${process.env.UNSPLASH_ACCESS}` 
@@ -50,7 +56,7 @@ export async function searchAndRankUnsplash(req: Request, res: Response, next: N
       timeout: 10000
     });
           
-    const embeddedSnapshot = await getEmbedding(req.file?.buffer!)
+    const embeddedSnapshot = await getEmbedding(req.file.buffer)
 
     const mapResponse = await Promise.all(
     response.data.results.map(async (img: any) => {

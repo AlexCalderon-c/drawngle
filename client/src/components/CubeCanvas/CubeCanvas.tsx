@@ -61,9 +61,9 @@ function CanvasRecorder() {
 
 function CubeMesh() {
   const [mesh, setMesh] = useState<Mesh | null>(null)
-  const { setRotation, setQueryModel } = useSearchStore()
+  const { setRotation, setQueryModel, canvas, setBlob } = useSearchStore()
 
-  const transformHandler = useCallback(() => {
+  const transformHandler = useCallback(async () => {
     if (mesh){
       const vector = new Vector3()
       mesh.getWorldDirection(vector)
@@ -72,6 +72,8 @@ function CubeMesh() {
       setRotation(tagValue)
       setQueryModel(tagValue)
     }
+    const canvasSnapshot = await getBlob(canvas!)
+    setBlob(canvasSnapshot!)
   }, [mesh, setRotation, setQueryModel])
 
   return (

@@ -49,14 +49,14 @@ export const getAngleCategory = (forwardVector: Vector3): AngleResult => {
 
 export const getSearchTag = (angle: AngleResult): string => {
   const yawMap: Record<YawCategory, string> = {
-    'Front': 'portrait head front view',
-    '3/4 Right': 'portrait head 3/4 view right',
-    'Profile Right': 'portrait head profile view right',
-    '3/4 Back Right': 'portrait head back 3/4 view right',
-    'Back': 'portrait head back view',
-    '3/4 Back Left': 'portrait head back 3/4 view left',
-    'Profile Left': 'portrait head profile view left',
-    '3/4 Left': 'portrait head 3/4 view left',
+    'Front': 'human portrait head front view',
+    '3/4 Right': 'human portrait head 3/4 view right',
+    'Profile Right': 'human portrait head profile view right',
+    '3/4 Back Right': 'human portrait head back 3/4 view right',
+    'Back': 'human portrait head back view',
+    '3/4 Back Left': 'human portrait head back 3/4 view left',
+    'Profile Left': 'human portrait head profile view left',
+    '3/4 Left': 'human portrait head 3/4 view left',
   };
 
   const pitchMap: Record<PitchCategory, string> = {

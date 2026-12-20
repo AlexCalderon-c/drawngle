@@ -52,7 +52,7 @@ export function ReferencesPanel() {
             <div
               key={img.id + index}
               onClick={() => setSelectedImageIndex(index)}
-              className="aspect-square bg-zinc-900 border border-zinc-800 rounded-md overflow-hidden cursor-pointer group relative transition hover:border-indigo-500"
+              className="aspect-square bg-zinc-900 border border-zinc-800 overflow-hidden cursor-pointer group relative transition hover:border-white"
             >
               <img
                 src={img.urls.small}
