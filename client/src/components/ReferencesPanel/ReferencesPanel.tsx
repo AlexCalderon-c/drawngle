@@ -18,7 +18,7 @@ export function ReferencesPanel() {
   const skeletonCards = Array.from({ length: 6 });
 
   return (
-    <aside className="min-w-full min-h-full max-w-full max-h-full bg-zinc-950 border-l border-zinc-800 flex flex-col p-4 text-zinc-200" aria-label="Reference Panel">
+    <aside className="min-w-full min-h-full max-w-full max-h-full border-l border-zinc-800 flex flex-col p-4 text-zinc-200" aria-label="Reference Panel">
       <div className="flex items-center justify-between mb-4 pb-2 border-b border-zinc-800">
         <h2 className="text-sm font-medium tracking-wide uppercase text-zinc-400">Reference Library</h2>
         <span className="text-xs text-zinc-500">{images.length} loaded</span>
@@ -60,7 +60,7 @@ export function ReferencesPanel() {
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                 loading="lazy"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-2 opacity-0 group-hover:opacity-100 transition duration-200">
+              <div className="absolute inset-x-0 bottom-0 bg-[#000a] to-transparent p-2 h-10 flex justify-center items-center opacity-0 group-hover:opacity-100 transition duration-200 rounded-tl-4xl rounded-tr-4xl">
                 <p className="text-[10px] text-zinc-300 truncate">By {img.user.name}</p>
               </div>
             </div>

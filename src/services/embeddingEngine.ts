@@ -3,8 +3,8 @@ import { Buffer } from "buffer"
 
 const extractor = await pipeline('image-feature-extraction', 'Xenova/clip-vit-base-patch32')
 
-export const getEmbedding = async (input: Buffer<ArrayBufferLike> | string): Promise<number[]> => {
-    let imageValue: Buffer<ArrayBufferLike> | string = input
+export const getEmbedding = async (input: Buffer | string): Promise<number[] | Float32Array> => {
+    let imageValue: Buffer | string = input
 
     if (Buffer.isBuffer(input)){
         const unit8 = new Uint8Array(input)
@@ -12,11 +12,13 @@ export const getEmbedding = async (input: Buffer<ArrayBufferLike> | string): Pro
         const rawImage = await RawImage.fromBlob(blob)
         const output = await extractor(rawImage)
         const arrayValue = Array.from(output.data)
-        return arrayValue
+        const fl32array = new Float32Array(arrayValue)
+        return fl32array
     }else{
         const output = await extractor(input)
         const arrayValue = Array.from(output.data)
-        return arrayValue
+        const fl32array = new Float32Array(arrayValue)
+        return fl32array
     }
     
     

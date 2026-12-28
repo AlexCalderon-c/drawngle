@@ -5,7 +5,7 @@ import SearchButton from '../SearchButton/SearchButton';
 
 export function MainLayout() {
   return (
-    <div className="w-screen min-h-screen max-h-screen flex flex-col overflow-hidden bg-zinc-900">
+    <div className="w-screen min-h-screen max-h-screen flex flex-col overflow-hidden bg-zinc-800">
       <Header />
       <main className="flex-1 grid grid-cols-2 md:grid-cols-[500px_2fr] overflow-hidden">
         <section className="min-h-[85%] relative p-2 " aria-label="3D Model Section">
