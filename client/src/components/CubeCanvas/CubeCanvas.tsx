@@ -5,6 +5,7 @@ import { Mesh, Vector3 } from 'three';
 import { useSearchStore } from '../../store/useSearchStore';
 import { getAngleCategory, getSearchTag } from '../../utils/angleDetection';
 import { getBlob } from '../../utils/snapshot';
+import canvasTexture from '../../assets/images/juliette-jardin-JAkL58H0Xs0-unsplash.jpg'
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -89,10 +90,10 @@ function CubeMesh() {
 
 export function CubeCanvas() {  
   return (
-    <div className="w-full h-[80%] max-h-full relative z-100 triangle-form" role="region" aria-label="3D Viewport">
+    <div className={`w-full h-[80%] max-h-full bg-black relative z-100 triangle-form`} role="region" aria-label="3D Viewport">
       <WebGLErrorBoundary>
         <Canvas
-          gl={{ alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true }}
+          gl={{ alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: true }}
           dpr={[1, 2]}
           camera={{ position: [0, 0, 10], fov: 50 }}
           style={{ background: 'transparent' }}
